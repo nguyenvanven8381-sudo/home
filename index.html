@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nguyễn Văn Vẹn - Portfolio</title>
+    <style>
+        :root {
+            --primary-color: #2563eb;
+            --secondary-color: #3b82f6;
+            --dark-color: #1e293b;
+            --light-color: #f8fafc;
+            --text-color: #334155;
+            --accent-color: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--light-color);
+            color: var(--text-color);
+            line-height: 1.6;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--dark-color) 0%, #0f172a 100%);
+            color: white;
+            padding: 100px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 50px;
+            background: linear-gradient(to right, transparent, var(--light-color));
+            clip-path: polygon(100% 100%, 0% 100%, 100% 0%);
+            background-color: var(--light-color);
+        }
+
+        .header-content h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .header-meta {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            flex-wrap: wrap;
+            margin-top: 15px;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        .header-meta span {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 5px 15px;
+            border-radius: 20px;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        section {
+            background: white;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+        }
+
+        h2 {
+            color: var(--dark-color);
+            border-left: 5px solid var(--primary-color);
+            padding-left: 15px;
+            margin-bottom: 25px;
+            font-size: 1.5rem;
+            text-transform: uppercase;
+        }
+
+        .objective-p {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            text-align: justify;
+        }
+
+        .skills-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+        }
+
+        .skill-item {
+            background: #f1f5f9;
+            padding: 15px;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            color: var(--dark-color);
+            border: 1px solid #e2e8f0;
+            transition: all 0.3s ease;
+        }
+
+        .skill-item:hover {
+            transform: translateY(-3px);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .timeline-item {
+            position: relative;
+            padding-left: 30px;
+            margin-bottom: 35px;
+        }
+
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 5px;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--primary-color);
+        }
+
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: 5px;
+            top: 22px;
+            width: 2px;
+            height: calc(100% + 15px);
+            background-color: #e2e8f0;
+        }
+
+        .timeline-item:last-child::after {
+            display: none;
+        }
+
+        .timeline-title {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--dark-color);
+            margin-bottom: 5px;
+        }
+
+        .timeline-subtitle {
+            font-style: italic;
+            color: var(--accent-color);
+            margin-bottom: 15px;
+            font-size: 0.95rem;
+        }
+
+        .timeline-content {
+            list-style-type: none;
+        }
+
+        .timeline-content li {
+            position: relative;
+            padding-left: 20px;
+            margin-bottom: 8px;
+            text-align: justify;
+        }
+
+        .timeline-content li::before {
+            content: "•";
+            color: var(--secondary-color);
+            font-weight: bold;
+            display: inline-block; 
+            width: 1em;
+            margin-left: -1em;
+        }
+
+        .edu-info {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .edu-degree {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--dark-color);
+        }
+
+        .edu-time {
+            background-color: #eff6ff;
+            color: var(--primary-color);
+            padding: 4px 12px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                padding: 60px 20px;
+            }
+            .header-content h1 {
+                font-size: 2.2rem;
+            }
+            section {
+                padding: 25px;
+            }
+            .header-meta {
+                flex-direction: column;
+                gap: 10px;
+                align-items: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <h1>Nguyễn Văn Vẹn</h1>
+            <div class="header-meta">
+                <span>Ngày sinh: 07/11/2001</span>
+                <span>Giới tính: Nam</span>
+                <span>SĐT: 0847.388.767</span>
+                <span>Email: ngoctho0711@gmail.com</span>
+                <span>Địa chỉ: P. An Khánh Q. Ninh Kiều, TP. Cần Thơ</span>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <section id="objective">
+            <h2>Mục tiêu nghề nghiệp</h2>
+            <p class="objective-p">Mong muốn phát huy kinh nghiệm đã có để thực hiện hiệu quả các nghiệp vụ thu – chi, kiểm tra đối soát và hỗ trợ công tác bán hàng, đồng thời phối hợp chặt chẽ với các bộ phận liên quan.</p>
+            <p class="objective-p">Hướng đến sự gắn bó lâu dài và đóng góp vào sự phát triển của công ty bằng sự chính xác, trách nhiệm và tinh thần hợp tác.</p>
+        </section>
+
+        <section id="education">
+            <h2>Giáo dục</h2>
+            <div class="edu-info">
+                <div>
+                    <div class="edu-degree">Trường Đại học Cần Thơ</div>
+                    <div>Chuyên ngành Kinh tế học</div>
+                </div>
+                <div class="edu-time">2019 – 2024</div>
+            </div>
+        </section>
+
+        <section id="skills">
+            <h2>Kỹ năng</h2>
+            <div class="skills-grid">
+                <div class="skill-item">Tin học văn phòng</div>
+                <div class="skill-item">Giao tiếp</div>
+                <div class="skill-item">Lập kế hoạch cơ bản</div>
+                <div class="skill-item">Tiếng Anh</div>
+                <div class="skill-item">Giải quyết vấn đề</div>
+                <div class="skill-item">Làm việc nhóm</div>
+            </div>
+        </section>
+
+        <section id="experience">
+            <h2>Kinh nghiệm</h2>
+            
+            <div class="timeline-item">
+                <div class="timeline-title">Thu ngân</div>
+                <div class="timeline-subtitle">Công ty TNHH Thương mại và Dịch vụ Siêu thị An Lạc - Siêu thị GO Cần Thơ</div>
+                <ul class="timeline-content">
+                    <li>Tiếp nhận và xử lý giao dịch thanh toán (tiền mặt, thẻ ngân hàng, ví điện tử, voucher).</li>
+                    <li>Kiểm tra, đối chiếu số liệu giao dịch, bàn giao ca và lập báo cáo cuối ngày theo yêu cầu quản lý.</li>
+                    <li>Giới thiệu các sản phẩm mới/dịch vụ ưu đãi, hỗ trợ quá trình ra quyết định mua hàng.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">Dịch vụ khách hàng</div>
+                <div class="timeline-subtitle">Công ty TNHH Thương mại và Dịch vụ Siêu thị An Lạc - Siêu thị GO Cần Thơ</div>
+                <ul class="timeline-content">
+                    <li>Tư vấn về sản phẩm, chương trình khuyến mãi, thẻ thành viên và các dịch vụ tại siêu thị.</li>
+                    <li>Gọi điện chăm sóc khách hàng định kỳ, khảo sát mức độ hài lòng và ghi nhận phản hồi để cải thiện chất lượng dịch vụ.</li>
+                    <li>Hỗ trợ đội Marketing triển khai sự kiện, hoạt náo, truyền thông khuyến mãi và các chương trình tăng trải nghiệm khách hàng.</li>
+                    <li>Xử lý yêu cầu và khiếu nại của khách hàng theo quy trình chuẩn.</li>
+                    <li>Lập hóa đơn VAT, tổng hợp dữ liệu, báo cáo định kỳ về chất lượng dịch vụ.</li>
+                </ul>
+            </div>
+
+            <div class="timeline-item">
+                <div class="timeline-title">Lễ tân</div>
+                <div class="timeline-subtitle">Khách sạn Thiên Lý & Khách sạn Sunny - Hotel Cần Thơ</div>
+                <ul class="timeline-content">
+                    <li>Tiếp đón, hỗ trợ và cung cấp thông tin dịch vụ cho khách hàng.</li>
+                    <li>Thực hiện thủ tục check-in, check-out và xuất hóa đơn VAT theo yêu cầu.</li>
+                    <li>Xử lý các yêu cầu, tình huống phát sinh trong quá trình lưu trú và phối hợp với các bộ phận liên quan để đảm bảo chất lượng dịch vụ.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="activities">
+            <h2>Hoạt động</h2>
+            <div class="timeline-item">
+                <div class="timeline-title">Tham gia Nghiên cứu khoa học cấp cơ sở</div>
+                <div class="timeline-subtitle">Trường Đại học Cần Thơ</div>
+                <ul class="timeline-content">
+                    <li>Phân tích sở thích về hợp đồng canh tác và tiêu thụ nông sản của nông dân tỉnh Sóc Trăng.</li>
+                </ul>
+            </div>
+        </section>
+
+    </div>
+
+</body>
+</html>
